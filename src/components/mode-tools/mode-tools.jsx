@@ -8,7 +8,6 @@ import {changeBrushSize, changeSmoothingSize as changeBrushSmoothingSize, /*setB
 import {changeBrushSize as changeEraserSize, changeSmoothingSize as changeEraserSmoothingSize, /*setBrushShape as setEraserShape*/} from '../../reducers/eraser-mode';
 import {changeSmoothingSize as changeFreeformSmoothingSize} from '../../reducers/freeform-mode';
 import {changeRoundedCornerSize} from '../../reducers/rect-mode';
-import {changeRoundedRectCornerSize} from '../../reducers/rounded-rect-mode';
 import {changeSideCount, changeSpokeRatio} from '../../reducers/triangle-mode';
 import {changeShape} from '../../reducers/shape-mode';
 import {changeBitBrushSize} from '../../reducers/bit-brush-size';
@@ -63,7 +62,7 @@ import bitLineIcon from '../bit-line-mode/line.svg';
 import brushIcon from '../brush-mode/brush.svg';
 import curvedPointIcon from '!../../tw-recolor/build!./icons/curved-point.svg';
 import eraserIcon from '../eraser-mode/eraser.svg';
-import roundedRectIcon from '../rounded-rect-mode/rounded-rectangle.svg';
+import roundedRectIcon from '../rect-mode/rounded-rectangle.svg';
 import triangleIcon from '../triangle-mode/triangle.svg';
 import triangleSpokeRatioIcon from './icons/triangle-spoke-ratio.svg';
 import flipHorizontalIcon from '!../../tw-recolor/build!./icons/flip-horizontal.svg';
@@ -437,14 +436,12 @@ const ModeToolsComponent = props => {
                     </div>
                 )
             }
-        case Modes.ROUNDED_RECT:
-        /* falls through */
         case Modes.RECT:
             {
                 console.log(props);
                 // NOTE: BIT_RECT doesnt use Path, so this can't be added there the same way as RECT has it.
-                const currentCornerValue = props.mode === Modes.ROUNDED_RECT ? props.roundedRectRoundedCornerSize : props.rectRoundedCornerSize;
-                const changeFunction = props.mode === Modes.ROUNDED_RECT ? props.onRoundedRectCornerSliderChange : props.onRoundedCornerSliderChange;
+                const currentCornerValue = props.rectRoundedCornerSize;
+                const changeFunction = props.onRoundedCornerSliderChange;
                 return (
                     <div className={classNames(props.className, styles.modeTools)}>
                         <div>
@@ -939,8 +936,7 @@ ModeToolsComponent.propTypes = {
     eraserValue: PropTypes.number,
     eraserSmoothingValue: PropTypes.number,
     brushType: PropTypes.string,
-    roundedCornerValue: PropTypes.number,
-    roundedRectCornerValue: PropTypes.number,
+    rectRoundedCornerSize: PropTypes.number,
     triangleSideCount: PropTypes.number,
     triangleSpokeRatio: PropTypes.number,
     shapeModeShape: PropTypes.string,
@@ -994,7 +990,6 @@ const mapStateToProps = state => ({
     eraserShape: state.scratchPaint.eraserMode.brushShape,
     eraserSmoothingSize: state.scratchPaint.eraserMode.smoothingSize,
     rectRoundedCornerSize: state.scratchPaint.rectMode.roundedCornerSize,
-    roundedRectRoundedCornerSize: state.scratchPaint.roundedRectMode.roundedCornerSize,
     freeformSmoothingSize: state.scratchPaint.freeformMode.smoothingSize,
     triangleSideCount: state.scratchPaint.triangleMode.sideCount,
     triangleSpokeRatio: state.scratchPaint.triangleMode.spokeRatio,
@@ -1007,9 +1002,6 @@ const mapDispatchToProps = dispatch => ({
     },
     onSmoothingSliderChange: brushSize => {
         dispatch(changeBrushSmoothingSize(brushSize));
-    },
-    onRoundedRectCornerSliderChange: roundedCornerSize => {
-        dispatch(changeRoundedRectCornerSize(roundedCornerSize));
     },
     onRoundedCornerSliderChange: roundedCornerSize => {
         dispatch(changeRoundedCornerSize(roundedCornerSize));

@@ -36,11 +36,6 @@ const messages = defineMessages({
         description: 'Label for the reshape tool, which allows changing the points in the lines of the vectors',
         id: 'paint.reshapeMode.reshape'
     },
-    roundedRect: {
-        defaultMessage: 'Rounded Rectangle',
-        description: 'Label for the rounded rectangle tool, which can be enabled with a setting',
-        id: 'paint.roundedRectMode.roundedRect'
-    },
     select: {
         defaultMessage: 'Select',
         description: 'Label for the select tool, which allows selecting, moving, and resizing shapes',

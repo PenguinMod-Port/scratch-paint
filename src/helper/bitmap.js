@@ -502,6 +502,7 @@ const convertToBitmap = function (clearSelectedItems, onUpdateImage, optFontInli
     // sharkpool here -- this might fix/help it, not 100%
     svg.setAttribute('text-rendering', 'geometricPrecision');
 
+    /* TODO: work out if this is actually necessary
     const customFontCSS = generateCustomFontsCSS();
     if (customFontCSS) {
         let defs = svg.querySelector('defs');
@@ -515,6 +516,7 @@ const convertToBitmap = function (clearSelectedItems, onUpdateImage, optFontInli
         style.innerHTML = customFontCSS;
         defs.appendChild(style);
     }
+    */
 
     let svgString = (new XMLSerializer()).serializeToString(svg);
     if (optFontInlineFn) {

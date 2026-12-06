@@ -11,7 +11,6 @@ const vectorModesObj = {
     PAN: null,
     OVAL: null,
     RECT: null,
-    ROUNDED_RECT: null,
     TEXT: null,
     SHAPE: null,
     TRIANGLE: null,
@@ -41,7 +40,6 @@ const GradientToolsModes = keyMirror({
     LASSO: null,
     OVAL: null,
     RECT: null,
-    ROUNDED_RECT: null,
     LINE: null,
     FREEFORM: null,
 

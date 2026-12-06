@@ -29,7 +29,6 @@ import FixedToolsContainer from '../../containers/fixed-tools.jsx';
 import ModeToolsContainer from '../../containers/mode-tools.jsx';
 import OvalMode from '../../containers/oval-mode.jsx';
 import RectMode from '../../containers/rect-mode.jsx';
-import RoundedRectMode from '../../containers/rounded-rect-mode.jsx';
 import ShapeMode from '../../containers/shape-mode.jsx';
 import TriangleMode from '../../containers/triangle-mode.jsx';
 import ArrowMode from '../../containers/arrow-mode.jsx';
@@ -247,20 +246,16 @@ const PaintEditorComponent = props => (
                             />,
                             <OvalMode
                                 onUpdateImage={props.onUpdateImage}
+                            />,
+                            <TriangleMode
+                                onUpdateImage={props.onUpdateImage}
                             />
                         ]}
                         modes={[
                             Modes.RECT,
-                            Modes.OVAL
+                            Modes.OVAL,
+                            Modes.TRIANGLE
                         ]}
-                    />
-                    {props.showRoundedRectMode && (
-                        <RoundedRectMode
-                            onUpdateImage={props.onUpdateImage}
-                        />
-                    )}
-                    <TriangleMode
-                        onUpdateImage={props.onUpdateImage}
                     />
                     <ShapeMode
                         onUpdateImage={props.onUpdateImage}
@@ -514,7 +509,6 @@ PaintEditorComponent.propTypes = {
     rtl: PropTypes.bool,
     setCanvas: PropTypes.func.isRequired,
     setTextArea: PropTypes.func.isRequired,
-    showRoundedRectMode: PropTypes.bool,
     textArea: PropTypes.instanceOf(Element),
     theme: PropTypes.string,
     width: PropTypes.number,
@@ -522,10 +516,4 @@ PaintEditorComponent.propTypes = {
     zoomLevelId: PropTypes.string
 };
 
-const mapStateToProps = state => ({
-    showRoundedRectMode: state.scratchPaint.addonUtil.showRoundedRectMode
-});
-
-export default connect(
-    mapStateToProps,
-)(injectIntl(PaintEditorComponent));
+export default injectIntl(PaintEditorComponent);
