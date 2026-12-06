@@ -1,7 +1,7 @@
 import log from '../log/log';
 
 const CHANGE_FREEFORM_SMOOTHING_SIZE = 'scratch-paint/freeform-mode/CHANGE_FREEFORM_SMOOTHING_SIZE';
-const initialState = { smoothingSize: 2 };
+const initialState = { smoothingSize: 10 };
 
 const reducer = function (state, action) {
     if (typeof state === 'undefined') state = initialState;

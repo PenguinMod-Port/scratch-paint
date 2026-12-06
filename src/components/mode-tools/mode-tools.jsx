@@ -4,8 +4,9 @@ import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
 import React from 'react';
 
-import {changeBrushSize, changeSmoothingSize as changeBrushSmoothingSize, setBrushShape, toggleBrushPressure} from '../../reducers/brush-mode';
-import {changeBrushSize as changeEraserSize, changeSmoothingSize as changeEraserSmoothingSize, setBrushShape as setEraserShape} from '../../reducers/eraser-mode';
+import {changeBrushSize, changeSmoothingSize as changeBrushSmoothingSize, /*setBrushShape,*/ toggleBrushPressure} from '../../reducers/brush-mode';
+import {changeBrushSize as changeEraserSize, changeSmoothingSize as changeEraserSmoothingSize, /*setBrushShape as setEraserShape*/} from '../../reducers/eraser-mode';
+import {changeSmoothingSize as changeFreeformSmoothingSize} from '../../reducers/freeform-mode';
 import {changeRoundedCornerSize} from '../../reducers/rect-mode';
 import {changeRoundedRectCornerSize} from '../../reducers/rounded-rect-mode';
 import {changeSideCount, changeSpokeRatio} from '../../reducers/triangle-mode';
@@ -266,8 +267,8 @@ const ModeToolsComponent = props => {
             {
                 const currentIcon = isVector(props.format) ? brushIcon :
                     props.mode === Modes.BIT_LINE ? bitLineIcon : bitBrushIcon;
-                const currentBrushValue = isBitmap(props.format) ? props.bitBrushSize : props.brushValue;
-                const currentSmoothingValue = props.smoothingValue;
+                const currentBrushValue = isBitmap(props.format) ? props.bitBrushSize : props.brushSize;
+                const currentSmoothingValue = props.brushSmoothingSize;
                 const changeFunction = isBitmap(props.format) ? props.onBitBrushSliderChange : props.onBrushSliderChange;
                 const changeFunctionSmoothing = props.onSmoothingSliderChange;
                 const currentMessage = props.mode === Modes.BIT_LINE ? messages.thickness : messages.brushSize;
@@ -360,8 +361,8 @@ const ModeToolsComponent = props => {
         case Modes.ERASER:
             {
                 const currentIcon = isVector(props.format) ? eraserIcon : bitEraserIcon;
-                const currentEraserValue = isBitmap(props.format) ? props.bitEraserSize : props.eraserValue;
-                const currentEraserSmoothingValue = props.eraserSmoothingValue;
+                const currentEraserValue = isBitmap(props.format) ? props.bitEraserSize : props.eraserSize;
+                const currentEraserSmoothingValue = props.eraserSmoothingSize;
                 const changeFunction = isBitmap(props.format) ? props.onBitEraserSliderChange : props.onEraserSliderChange;
                 const changeFunctionSmoothing = props.onEraserSmoothingSliderChange;
                 const hasSmoothingOption = props.mode === Modes.ERASER;
@@ -440,8 +441,9 @@ const ModeToolsComponent = props => {
         /* falls through */
         case Modes.RECT:
             {
+                console.log(props);
                 // NOTE: BIT_RECT doesnt use Path, so this can't be added there the same way as RECT has it.
-                const currentCornerValue = props.mode === Modes.ROUNDED_RECT ? props.roundedRectCornerValue : props.roundedCornerValue;
+                const currentCornerValue = props.mode === Modes.ROUNDED_RECT ? props.roundedRectRoundedCornerSize : props.rectRoundedCornerSize;
                 const changeFunction = props.mode === Modes.ROUNDED_RECT ? props.onRoundedRectCornerSliderChange : props.onRoundedCornerSliderChange;
                 return (
                     <div className={classNames(props.className, styles.modeTools)}>
@@ -468,8 +470,8 @@ const ModeToolsComponent = props => {
             }
         case Modes.TRIANGLE:
             {
-                const currentSideValue = props.sideCount;
-                const currentSpokeRatio = props.spokeRatio;
+                const currentSideValue = props.triangleSideCount;
+                const currentSpokeRatio = props.triangleSpokeRatio;
                 const changeFunction = props.onTriangleSideCountSliderChange;
                 const changeFunctionSpoke = props.onTriangleSpokeRatioSliderChange;
                 return (
@@ -899,8 +901,8 @@ const ModeToolsComponent = props => {
             }
         case Modes.FREEFORM:
             {
-                const currentFreeformSmoothingValue = props.freeformValue;
-                const changeFunctionSmoothing = props.onSmoothingSliderChange;
+                const currentFreeformSmoothingValue = props.freeformSmoothingSize;
+                const changeFunctionSmoothing = props.onFreeformSmoothingSliderChange;
                 return (
                     <div className={classNames(props.className, styles.modeTools)}>
                         <Label text={props.intl.formatMessage(messages.freeformSmoothing)} style={{ marginLeft: 'calc(2 * .25rem)' }}>
@@ -960,6 +962,7 @@ ModeToolsComponent.propTypes = {
     onEraserSliderChange: PropTypes.func,
     onBrushChange: PropTypes.func,
     onEraserSmoothingSliderChange: PropTypes.func,
+    onFreeformSmoothingSliderChange: PropTypes.func,
     onFillShapes: PropTypes.func.isRequired,
     onFlipHorizontal: PropTypes.func.isRequired,
     onFlipVertical: PropTypes.func.isRequired,
@@ -993,8 +996,8 @@ const mapStateToProps = state => ({
     rectRoundedCornerSize: state.scratchPaint.rectMode.roundedCornerSize,
     roundedRectRoundedCornerSize: state.scratchPaint.roundedRectMode.roundedCornerSize,
     freeformSmoothingSize: state.scratchPaint.freeformMode.smoothingSize,
-    triangleSideCount: state.scratchPaint.triangleMode.triangleSideCount,
-    triangleSpokeRatio: state.scratchPaint.triangleMode.triangleSpokeRatio,
+    triangleSideCount: state.scratchPaint.triangleMode.sideCount,
+    triangleSpokeRatio: state.scratchPaint.triangleMode.spokeRatio,
     shapeModeShape: state.scratchPaint.shapeMode.shape,
     clipboardItems: state.scratchPaint.clipboard.items,
 });
@@ -1034,6 +1037,9 @@ const mapDispatchToProps = dispatch => ({
     },
     onEraserSmoothingSliderChange: eraserSize => {
         dispatch(changeEraserSmoothingSize(eraserSize));
+    },
+    onFreeformSmoothingSliderChange: freeformSize => {
+        dispatch(changeFreeformSmoothingSize(freeformSize));
     },
     onBrushChange: type => {
         dispatch(setBrushType(type));
