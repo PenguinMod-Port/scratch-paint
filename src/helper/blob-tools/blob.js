@@ -8,6 +8,7 @@ import {clearSelection, getItems} from '../../helper/selection';
 import {getGuideLayer, setGuideItem} from '../../helper/layer';
 import {isCompoundPathChild} from '../compound-path';
 import {getPenPressure} from '../../lib/pen';
+import BrushShapes from '../../lib/brush-shapes';
 
 /**
  * Shared code for the brush and eraser mode. Adds functions on the paper tool object
@@ -44,7 +45,7 @@ class Blobbiness {
         this.strokeColor = null;
         this.brushSize = null;
         this.fillColor = null;
-        this.brushShape = "CIRCLE";
+        this.brushShape = BrushShapes.CIRCLE;
     }
 
     /**
@@ -113,11 +114,11 @@ class Blobbiness {
             const pressureOptions = blob.getPressureOptions();
             if (blob.options.brushSize < Blobbiness.THRESHOLD) {
                 blob.brush = Blobbiness.BROAD;
-                blob.broadBrushHelper.isSquareBrush = blob.brushShape === "SQUARE";
+                blob.broadBrushHelper.brushShape = blob.brushShape;
                 blob.broadBrushHelper.onBroadMouseDown(event, blob.tool, pressureOptions);
             } else {
                 blob.brush = Blobbiness.SEGMENT;
-                blob.segmentBrushHelper.isSquareBrush = blob.brushShape === "SQUARE";
+                blob.segmentBrushHelper.brushShape = blob.brushShape;
                 blob.segmentBrushHelper.onSegmentMouseDown(event, blob.tool, pressureOptions);
             }
             blob.cursorPreview.bringToFront();
@@ -220,7 +221,7 @@ class Blobbiness {
             this.brushSize === this.options.brushSize &&
             this.fillColor === this.options.fillColor &&
             this.strokeColor === this.options.strokeColor &&
-            this.brushShape === this.options.brushType &&
+            this.brushShape === this.options.brushShape &&
             this.cursorPreviewLastPoint.equals(point)) {
             return;
         }
@@ -243,8 +244,8 @@ class Blobbiness {
         if (this.options.brushSize) this.brushSize = this.options.brushSize;
         this.fillColor = this.options.fillColor;
         this.strokeColor = this.options.strokeColor;
-        this.brushShape = this.options.brushType;
-        if (this.brushShape === "SQUARE") this.cursorPreview.radius = 0;
+        this.brushShape = this.options.brushShape;
+        if (this.brushShape === BrushShapes.SQUARE) this.cursorPreview.radius = 0;
         else this.cursorPreview.radius = this.options.brushSize / 2;
         styleCursorPreview(this.cursorPreview, this.options);
     }

@@ -4,8 +4,8 @@ import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
 import React from 'react';
 
-import {changeBrushSize, changeSmoothingSize as changeBrushSmoothingSize, /*setBrushShape,*/ toggleBrushPressure} from '../../reducers/brush-mode';
-import {changeBrushSize as changeEraserSize, changeSmoothingSize as changeEraserSmoothingSize, /*setBrushShape as setEraserShape*/} from '../../reducers/eraser-mode';
+import {changeBrushSize, changeSmoothingSize as changeBrushSmoothingSize, changeBrushShape, toggleBrushPressure} from '../../reducers/brush-mode';
+import {changeBrushSize as changeEraserSize, changeSmoothingSize as changeEraserSmoothingSize, changeBrushShape as changeEraserShape} from '../../reducers/eraser-mode';
 import {changeSmoothingSize as changeFreeformSmoothingSize} from '../../reducers/freeform-mode';
 import {changeRoundedCornerSize} from '../../reducers/rect-mode';
 import {changeSideCount, changeSpokeRatio} from '../../reducers/triangle-mode';
@@ -76,6 +76,7 @@ import bitOvalOutlinedIcon from '../bit-oval-mode/oval-outlined.svg';
 import bitRectOutlinedIcon from '../bit-rect-mode/rectangle-outlined.svg';
 
 import {MAX_STROKE_WIDTH} from '../../reducers/stroke-width';
+import BrushShapes from '../../lib/brush-shapes';
 
 const LiveInput = LiveInputHOC(Input);
 const ModeToolsComponent = props => {
@@ -272,6 +273,7 @@ const ModeToolsComponent = props => {
                 const changeFunctionSmoothing = props.onSmoothingSliderChange;
                 const currentMessage = props.mode === Modes.BIT_LINE ? messages.thickness : messages.brushSize;
                 const hasSmoothingOption = props.mode === Modes.BRUSH;
+                console.log(props.brushShape);
                 return (
                     <div className={classNames(props.className, styles.modeTools)}>
                         <div>
@@ -315,7 +317,7 @@ const ModeToolsComponent = props => {
                                         className={
                                             classNames(styles.buttonGroupButton)
                                         }
-                                        onClick={() => props.onBrushChange("CIRCLE")}
+                                        onClick={() => props.onBrushShapeChange(BrushShapes.CIRCLE)}
                                     >
                                         <img
                                             alt={props.intl.formatMessage(messages.brushCircle)}
@@ -328,7 +330,7 @@ const ModeToolsComponent = props => {
                                         className={
                                             classNames(styles.buttonGroupButton)
                                         }
-                                        onClick={() => props.onBrushChange("SQUARE")}
+                                        onClick={() => props.onBrushShapeChange(BrushShapes.SQUARE)}
                                     >
                                         <img
                                             alt={props.intl.formatMessage(messages.brushSquare)}
@@ -408,7 +410,7 @@ const ModeToolsComponent = props => {
                                         className={
                                             classNames(styles.buttonGroupButton)
                                         }
-                                        onClick={() => props.onBrushChange("CIRCLE")}
+                                        onClick={() => props.onEraserShapeChange(BrushShapes.CIRCLE)}
                                     >
                                         <img
                                             alt={props.intl.formatMessage(messages.brushCircle)}
@@ -421,7 +423,7 @@ const ModeToolsComponent = props => {
                                         className={
                                             classNames(styles.buttonGroupButton)
                                         }
-                                        onClick={() => props.onBrushChange("SQUARE")}
+                                        onClick={() => props.onEraserShapeChange(BrushShapes.SQUARE)}
                                     >
                                         <img
                                             alt={props.intl.formatMessage(messages.brushSquare)}
@@ -928,14 +930,15 @@ ModeToolsComponent.propTypes = {
     bitBrushSize: PropTypes.number,
     bitEraserSize: PropTypes.number,
     brushPressure: PropTypes.bool,
-    brushValue: PropTypes.number,
-    smoothingValue: PropTypes.number,
+    brushSize: PropTypes.number,
+    brushSmoothingSize: PropTypes.number,
+    brushShape: PropTypes.oneOf(Object.keys(BrushShapes)),
     freeformValue: PropTypes.number,
     className: PropTypes.string,
     clipboardItems: PropTypes.arrayOf(PropTypes.array),
-    eraserValue: PropTypes.number,
-    eraserSmoothingValue: PropTypes.number,
-    brushType: PropTypes.string,
+    eraserSize: PropTypes.number,
+    eraserSmoothingSize: PropTypes.number,
+    eraserShape: PropTypes.oneOf(Object.keys(BrushShapes)),
     rectRoundedCornerSize: PropTypes.number,
     triangleSideCount: PropTypes.number,
     triangleSpokeRatio: PropTypes.number,
@@ -950,14 +953,15 @@ ModeToolsComponent.propTypes = {
     onBitEraserSliderChange: PropTypes.func.isRequired,
     onBrushPressureClick: PropTypes.func.isRequired,
     onBrushSliderChange: PropTypes.func.isRequired,
+    onBrushShapeChange: PropTypes.func.isRequired,
     onSmoothingSliderChange: PropTypes.func.isRequired,
     onCopyToClipboard: PropTypes.func.isRequired,
     onCutToClipboard: PropTypes.func.isRequired,
     onCurvePoints: PropTypes.func.isRequired,
     onDelete: PropTypes.func.isRequired,
     onEraserSliderChange: PropTypes.func,
-    onBrushChange: PropTypes.func,
     onEraserSmoothingSliderChange: PropTypes.func,
+    onEraserShapeChange: PropTypes.func,
     onFreeformSmoothingSliderChange: PropTypes.func,
     onFillShapes: PropTypes.func.isRequired,
     onFlipHorizontal: PropTypes.func.isRequired,
@@ -1033,8 +1037,11 @@ const mapDispatchToProps = dispatch => ({
     onFreeformSmoothingSliderChange: freeformSize => {
         dispatch(changeFreeformSmoothingSize(freeformSize));
     },
-    onBrushChange: type => {
-        dispatch(setBrushType(type));
+    onBrushShapeChange: brushShape => {
+        dispatch(changeBrushShape(brushShape));
+    },
+    onEraserShapeChange: brushShape => {
+        dispatch(changeEraserShape(brushShape));
     },
     onFillShapes: () => {
         dispatch(setShapesFilled(true));

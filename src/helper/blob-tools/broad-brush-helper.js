@@ -3,6 +3,7 @@ import paper from '@turbowarp/paper';
 import {styleBlob} from '../../helper/style-path';
 import log from '../../log/log';
 import {snapDeltaToAngle} from '../math';
+import BrushShapes from '../../lib/brush-shapes';
 
 /**
  * Broad brush functions to add as listeners on the mouse. Call them when the corresponding mouse event happens
@@ -30,8 +31,8 @@ class BroadBrushHelper {
         this.steps = 0;
         // End caps round out corners and are not merged into the path until the end.
         this.endCaps = [];
-        // toggle wether we're using a square brush
-        this.isSquareBrush = false;
+        // brush shape
+        this.brushShape = BrushShapes.CIRCLE;
     }
 
     onBroadMouseDown (event, tool, options) {
@@ -39,7 +40,7 @@ class BroadBrushHelper {
         this.smoothed = 0;
         this.lastVec = null;
         const size = options.brushSize / 2;
-        if (this.isSquareBrush) {
+        if (this.brushShape === BrushShapes.SQUARE) {
             tool.minDistance = Math.max(1, (size / paper.view.zoom) / 2);
             tool.maxDistance = options.brushSize;
         } else {
@@ -48,7 +49,7 @@ class BroadBrushHelper {
         }
         if (event.event.button > 0) return; // only first mouse button
 
-        this.finalPath = this.isSquareBrush ? new paper.Path.Rectangle(
+        this.finalPath = this.brushShape === BrushShapes.SQUARE ? new paper.Path.Rectangle(
             new paper.Rectangle(
                 new paper.Point(event.point.x - size, event.point.y - size),
                 new paper.Point(event.point.x + size, event.point.y + size)
@@ -74,7 +75,7 @@ class BroadBrushHelper {
         }
         const point = this.lastPoint.add(delta);
 
-        if (this.isSquareBrush) this.squareHandler({ point, delta }, tool, options);
+        if (this.brushShape === BrushShapes.SQUARE) this.squareHandler({ point, delta }, tool, options);
         else this.roundHandler({ point, delta }, tool, options);
     }
     // square brush
@@ -252,7 +253,7 @@ class BroadBrushHelper {
         }
 
         // no need for normalization with the square brush
-        if (this.isSquareBrush) {
+        if (this.brushShape === BrushShapes.SQUARE) {
             if (options.smoothingSize > 0 && this.finalPath.segments) this.simplify(options.smoothingSize);
             return this.finalPath;
         }
