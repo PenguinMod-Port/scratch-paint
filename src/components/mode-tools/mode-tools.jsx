@@ -20,6 +20,7 @@ import MediaQuery from 'react-responsive';
 import layout from '../../lib/layout-constants';
 
 import FontDropdown from '../../containers/font-dropdown.jsx';
+import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
 import LiveInputHOC from '../forms/live-input-hoc.jsx';
 import Label from '../forms/label.jsx';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
@@ -74,6 +75,8 @@ import bitOvalIcon from '../bit-oval-mode/oval.svg';
 import bitRectIcon from '../bit-rect-mode/rectangle.svg';
 import bitOvalOutlinedIcon from '../bit-oval-mode/oval-outlined.svg';
 import bitRectOutlinedIcon from '../bit-rect-mode/rectangle-outlined.svg';
+import brushCircleIcon from '!../../tw-recolor/build!./icons/brush-circle.svg';
+import brushSquareIcon from '!../../tw-recolor/build!./icons/brush-square.svg';
 
 import {MAX_STROKE_WIDTH} from '../../reducers/stroke-width';
 import BrushShapes from '../../lib/brush-shapes';
@@ -273,7 +276,6 @@ const ModeToolsComponent = props => {
                 const changeFunctionSmoothing = props.onSmoothingSliderChange;
                 const currentMessage = props.mode === Modes.BIT_LINE ? messages.thickness : messages.brushSize;
                 const hasSmoothingOption = props.mode === Modes.BRUSH;
-                console.log(props.brushShape);
                 return (
                     <div className={classNames(props.className, styles.modeTools)}>
                         <div>
@@ -319,11 +321,11 @@ const ModeToolsComponent = props => {
                                         }
                                         onClick={() => props.onBrushShapeChange(BrushShapes.CIRCLE)}
                                     >
-                                        <img
+                                        <TWRenderRecoloredImage
                                             alt={props.intl.formatMessage(messages.brushCircle)}
                                             className={styles.buttonGroupButtonIcon}
                                             draggable={false}
-                                            src={"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCBmaWxsPSIjMDBjM2ZmIiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSIxMDAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNSAyLjUpIi8+PC9zdmc+"}
+                                            src={brushCircleIcon}
                                         />
                                     </Button>
                                     <Button
@@ -332,11 +334,11 @@ const ModeToolsComponent = props => {
                                         }
                                         onClick={() => props.onBrushShapeChange(BrushShapes.SQUARE)}
                                     >
-                                        <img
+                                        <TWRenderRecoloredImage
                                             alt={props.intl.formatMessage(messages.brushSquare)}
                                             className={styles.buttonGroupButtonIcon}
                                             draggable={false}
-                                            src={"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCBmaWxsPSIjMDBjM2ZmIiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjUgMi41KSIvPjwvc3ZnPg=="}
+                                            src={brushSquareIcon}
                                         />
                                     </Button>
                                 </ButtonGroup>
@@ -412,11 +414,11 @@ const ModeToolsComponent = props => {
                                         }
                                         onClick={() => props.onEraserShapeChange(BrushShapes.CIRCLE)}
                                     >
-                                        <img
+                                        <TWRenderRecoloredImage
                                             alt={props.intl.formatMessage(messages.brushCircle)}
                                             className={styles.buttonGroupButtonIcon}
                                             draggable={false}
-                                            src={"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCBmaWxsPSIjMDBjM2ZmIiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSIxMDAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNSAyLjUpIi8+PC9zdmc+"}
+                                            src={brushCircleIcon}
                                         />
                                     </Button>
                                     <Button
@@ -425,11 +427,11 @@ const ModeToolsComponent = props => {
                                         }
                                         onClick={() => props.onEraserShapeChange(BrushShapes.SQUARE)}
                                     >
-                                        <img
+                                        <TWRenderRecoloredImage
                                             alt={props.intl.formatMessage(messages.brushSquare)}
                                             className={styles.buttonGroupButtonIcon}
                                             draggable={false}
-                                            src={"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCBmaWxsPSIjMDBjM2ZmIiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjUgMi41KSIvPjwvc3ZnPg=="}
+                                            src={brushSquareIcon}
                                         />
                                     </Button>
                                 </ButtonGroup>
@@ -440,7 +442,6 @@ const ModeToolsComponent = props => {
             }
         case Modes.RECT:
             {
-                console.log(props);
                 // NOTE: BIT_RECT doesnt use Path, so this can't be added there the same way as RECT has it.
                 const currentCornerValue = props.rectRoundedCornerSize;
                 const changeFunction = props.onRoundedCornerSliderChange;
